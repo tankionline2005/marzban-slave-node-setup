@@ -90,18 +90,18 @@ else
     info "Generating self-signed SSL certificate (10 years)..."
     SERVER_IP=$(curl -s --connect-timeout 5 https://api.ipify.org 2>/dev/null || hostname -I | awk '{print $1}')
     
+    # CN must be "Gozargah" — Marzban master checks ssl_target_name="Gozargah" during gRPC handshake
     openssl req -x509 \
         -newkey rsa:4096 \
         -keyout "$KEY_FILE" \
         -out "$CERT_FILE" \
         -days 3650 \
         -nodes \
-        -subj "/CN=${SERVER_IP}/O=MarzbanNode/C=XX" \
-        -addext "subjectAltName=IP:${SERVER_IP}" \
+        -subj "/CN=Gozargah" \
         2>/dev/null
     
     chmod 600 "$KEY_FILE"
-    success "SSL certificate generated for IP: ${SERVER_IP}"
+    success "SSL certificate generated (CN=Gozargah)"
 fi
 
 # ── 6. Write docker-compose.yml ───────────────────────────────────────────────

@@ -16,13 +16,12 @@ Bash-скрипт для автоматической настройки Marzban
 
 ## Использование
 
-Скачать и запустить одной командой:
 ```bash
-bash <(curl -sL https://raw.githubusercontent.com/tankionline2005/marzban-slave-node-setup/main/marzban-node-setup.sh)
-```
+# Скачать и запустить одной командой:
+bash <(curl -sL https://raw.githubusercontent.com/YOUR_USERNAME/YOUR_REPO/main/marzban-node-setup.sh)
+
 # Или скачать и запустить вручную:
-```bash
-curl -O https://raw.githubusercontent.com/tankionline2005/marzban-slave-node-setup/main/marzban-node-setup.sh
+curl -O https://raw.githubusercontent.com/YOUR_USERNAME/YOUR_REPO/main/marzban-node-setup.sh
 bash marzban-node-setup.sh
 ```
 
@@ -69,6 +68,10 @@ docker compose -f /root/Marzban-node/docker-compose.yml restart
 # Остановка
 docker compose -f /root/Marzban-node/docker-compose.yml down
 ```
+
+## Важно: CN сертификата
+
+Сертификат генерируется с `CN=Gozargah` — это обязательно. Marzban master при gRPC подключении проверяет `ssl_target_name="Gozargah"`, поэтому CN должен быть именно таким, а не IP адресом сервера.
 
 ## Повторный запуск
 
