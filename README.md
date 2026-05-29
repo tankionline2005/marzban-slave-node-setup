@@ -16,11 +16,13 @@ Bash-скрипт для автоматической настройки Marzban
 
 ## Использование
 
-```bash
-# Скачать и запустить одной командой:
-bash <(curl -sL https://raw.githubusercontent.com/tankionline2005/marzban-slave-node-setup/main/marzban-node-setup.sh)
 
+Скачать и запустить одной командой:
+```bash
+bash <(curl -sL https://raw.githubusercontent.com/tankionline2005/marzban-slave-node-setup/main/marzban-node-setup.sh)
+```
 # Или скачать и запустить вручную:
+```bash
 curl -O https://raw.githubusercontent.com/tankionline2005/marzban-slave-node-setup/main/marzban-node-setup.sh
 bash marzban-node-setup.sh
 ```
